@@ -18,8 +18,12 @@ const candidates: Candidate[] = [
     angle: "standup-paradox",
   },
   {
-    text: "I set Slack to focusing and nobody has spoken to me since.",
-    angle: "slack-status",
+    text: "Our standup has a hard stop at nine-thirty and a soft start at nine-forty.",
+    angle: "standup-timing",
+  },
+  {
+    text: "My cubicle neighbour types like the keyboard is testifying against him.",
+    angle: "cubicle-neighbour",
   },
   {
     text: "My performance review praised my strong presence in meetings I was never invited to.",
@@ -36,10 +40,6 @@ const candidates: Candidate[] = [
   {
     text: "My badge opens every door except my own floor, which HR calls security and I call cardio.",
     angle: "badge-door",
-  },
-  {
-    text: "I optimized my commute to ninety minutes to hear a podcast about reclaiming my time.",
-    angle: "commute-irony",
   },
 ];
 
@@ -68,6 +68,9 @@ const RITUALS = ["meeting", "standup", "review", "commute", "calendar", "deadlin
 
 // A turn reads as a reversal, reveal or price tag, not a continuation.
 const TURNS = ["but", "except", "only", "never", "until", "instead", "which", "and i", "wasn't", "was not", "still", "since"];
+
+// The reversal is worth the most: it is the joke, not the framing.
+const TURN_POINTS = 16;
 
 const SETUPS = [/\byou know\b/i, /\bhave you noticed\b/i, /\blet me tell you\b/i, /^\s*so\b/i];
 
@@ -102,8 +105,8 @@ function score(candidate: Candidate): { total: number; notes: string[] } {
   const tail = lower.slice(Math.floor(lower.length * 0.62));
   const turn = TURNS.find((word) => tail.includes(word));
   if (turn) {
-    total += 14;
-    notes.push(`turn "${turn}" in last third +14`);
+    total += TURN_POINTS;
+    notes.push(`turn "${turn}" in last third +${TURN_POINTS}`);
   } else {
     total -= 6;
     notes.push("no turn in last third -6");
